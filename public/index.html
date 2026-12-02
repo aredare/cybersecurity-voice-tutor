@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cybersecurity Voice Tutor</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Cybersecurity Voice Tutor</h1>
+      <p class="tagline">Read a topic, then answer the tutor's questions by typing or speaking. The topics you miss come first next time.</p>
+      <p class="badges">
+        <span id="voice-status" class="pill">Checking voice…</span>
+        <span id="mic-status" class="pill" hidden>Speech input: on</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="tutor card" aria-labelledby="tutor-heading">
+      <h2 id="tutor-heading">Your tutor</h2>
+
+      <div id="view-home">
+        <h3>Topics to review</h3>
+        <ul id="review-list" class="chips"></ul>
+        <p id="review-empty" class="muted">Nothing yet. When you miss a question, its topic shows up here.</p>
+        <div class="actions">
+          <button id="start-all" class="primary">Start a session</button>
+          <button id="clear-missed" class="quiet" hidden>Clear the list</button>
+        </div>
+        <p class="muted small">A session asks every question. Questions you missed last time come first. You can also quiz yourself on one lesson from the study guide.</p>
+      </div>
+
+      <div id="view-question" hidden>
+        <p id="progress" class="muted small"></p>
+        <p id="prompt" class="prompt"></p>
+        <label for="answer" class="label">Your answer</label>
+        <textarea id="answer" rows="2" placeholder="Type your answer, then press Enter"></textarea>
+        <p id="hint" class="hint" role="status"></p>
+        <div class="actions">
+          <button id="check" class="primary">Check answer</button>
+          <button id="mic" hidden>Speak your answer</button>
+          <button id="repeat" hidden>Repeat the question</button>
+        </div>
+
+        <div id="feedback" class="feedback" hidden aria-live="polite">
+          <p id="verdict" class="verdict"></p>
+          <p id="missing"></p>
+          <p><span class="label">A good answer:</span> <span id="model-answer"></span></p>
+          <p id="explanation"></p>
+          <div class="actions">
+            <button id="next" class="primary">Next question</button>
+          </div>
+        </div>
+        <button id="end" class="quiet end">End session</button>
+      </div>
+
+      <div id="view-summary" hidden>
+        <p id="score" class="score"></p>
+        <h3>Topics to review</h3>
+        <ul id="summary-review" class="chips"></ul>
+        <p id="summary-empty" class="muted">None. You answered every question correctly.</p>
+        <div class="actions">
+          <button id="again" class="primary">Start another session</button>
+          <button id="home" class="quiet">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Study guide</h2>
+      <div id="lessons"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>The study notes were written for this project. They are not official CompTIA material, and this project is not affiliated with or endorsed by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. Check the current exam objectives before you sit the exam.</p>
+    <p>Your missed-topic list stays in this browser. Nothing is sent anywhere except the tutor's own lines, which go to the voice service when voice is on.</p>
+  </footer>
+</body>
+</html>
