@@ -1,0 +1,15 @@
+{
+  "name": "cybersecurity-voice-tutor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A cybersecurity study guide with a tutor that quizzes you, explains each answer and remembers the topics you missed.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
